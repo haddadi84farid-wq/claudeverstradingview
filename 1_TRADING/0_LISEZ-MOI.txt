@@ -4,8 +4,11 @@ MON DOSSIER TRADING — tout ce que je copie-colle est ici
 CHAQUE JOUR
 1. Double-clic sur DEMARRER (dossier du dessus, ou raccourci du bureau) -> attendre "PRET".
 2. TradingView : PEPPERSTONE:XAUUSD en 15 min, indicateur "Plan XAUUSD — checklist achat / vente" present.
-3. App Claude : Nouveau -> DESKTOP-H2QVCVL -> mode Manuel -> Ctrl+V -> Entree.
-   (DEMARRER a deja copie le prompt 1_PROMPT_ANALYSE.)
+3. A la fin, DEMARRER propose :
+   [P] (par defaut, 20 s) : Claude s'ouvre dans PowerShell, deja relie a TradingView, et lance l'analyse seul.
+   [A] : App Claude -> Nouveau -> DESKTOP-H2QVCVL -> mode Manuel -> Ctrl+V -> Entree
+         (DEMARRER a deja copie le prompt 1_PROMPT_ANALYSE).
+   Si le compte Claude est deconnecte, DEMARRER ouvre la page de connexion : se connecter avec claude.ai.
 4. J'attends le statut VERT (SIGNAL) ou l'alerte. Je verifie : R:R reel >= 1,5 au TP2, taille 0,01 lot.
    C'est moi qui passe l'ordre. Rien avant 07:00 UTC ni apres 18:00 UTC. Vendredi : a plat avant 22:30 Paris.
 
