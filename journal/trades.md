@@ -271,3 +271,41 @@ Conclusion : OB = carte des zones, pas un signal. Avantage mesure seulement sur 
 - Reglages par defaut : 96 trades, 30,2 % gagnants, PF 0,83, -10,5 %, DD max 23,3 %.
 - Seuil 2 R avec frais ~35 % -> negatif. L'entree BPR/IFVG seule n'a pas d'avantage (meme constat que les OB).
 - A tester (une fois, sans sur-optimiser) : CE 50 %, filtre H4, seances Londres/NY. Si aucun > PF 1,3 sur >= 50 trades -> abandon.
+
+## ICT CHAINE (balayage en killzone -> MSS corps >= 0,75 ATR -> FVG -> limite, 2 R, frais 0,37), XAUUSD, 08/10/2026
+| UT | Historique | Balayages -> ordres (annules) | Trades | Gagnants | R moyen | Total |
+|---|---|---|---|---|---|---|
+| M2 | 25 j | 59 -> 8 (4) | 3 | 100 % | +1,29 | +3,9 R |
+| M5 | 53 j | 67 -> 9 (4) | 5 | 20 % | -0,66 | -3,3 R |
+| M15 | 161 j | 78 -> 12 (5) | 7 | 29 % | -0,15 | -1,1 R |
+Constat : ~15 trades en tout, total ~ -0,5 R -> au point mort, et 1 trade toutes les 2-3 semaines = inexploitable comme strategie.
+Le filtre MSS + deplacement elimine ~85 % des balayages. Le relacher revient a BT FVG (deja negatif, PF 0,83).
+Decision : ICT CHAINE garde comme CARTE (FVG, OB, balayages propres). Seul avantage mesure : BT AMD (range -> manipulation -> milieu).
+
+## OB FLOW — critere H (OB dans un FVG H1 ouvert), entree au 50 % de l'OB, 2 R, stop meche, or, 13/10/2026 (avant frais)
+| UT | 5 etoiles | 4 etoiles | 3 et moins | dans FVG H1 | hors FVG H1 |
+|---|---|---|---|---|---|
+| M5 | 8 zones, 38 % | 37, 46 % | 144, 44 % | 17, 47 % | 172, 44 % |
+| M15 | 13, 15 % | 36, 42 % | 109, 40 % | 16, 38 % | 142, 39 % |
+| H1 | 4, 50 % | 20, 40 % | 93, 35 % | 16, 44 % | 101, 36 % |
+Constat : H n'apporte rien de net (47 vs 44 % en M5, 38 vs 39 % en M15, echantillons ~16). Les etoiles non plus (5 etoiles M15 : 15 %).
+Piste : l'ENTREE AU 50 % de l'OB donne 40-44 % a 2 R sur TOUS les OB (vs ~35 % avec l'entree au bord) -> +0,2 a +0,3 R avant frais.
+A verifier avec une vraie strategie frais compris (cout 0,37 / risque M5 souvent 2-4 points = 0,1 a 0,2 R).
+
+## BT OB 50 (strategie, limite au 50 % de l'OB, 1er retour, stop meche, 2 R, frais), XAUUSD M5, 24/08 -> 13/10/2026
+- 164 trades, 31,1 % gagnants, PF 0,825, -21,8 %, DD 32 %. NEGATIF.
+- Les 40-44 % d'OB FLOW etaient GONFLES par un biais de mesure : sur la bougie du contact, le plus haut (achat) etait
+  compte comme objectif atteint alors qu'il a eu lieu AVANT l'entree (le prix arrive d'en face). Corrige dans OB FLOW
+  (objectif compte seulement apres la bougie du contact). La strategie (moteur TradingView) est la mesure qui fait foi.
+- Conclusion OB : entree au bord, au 50 %, etoiles, H1 : aucun avantage apres frais. OB = carte, pas signal.
+
+## AMD MILIEU (indicateur = regles BT AMD milieu), XAUUSD H1, 650 jours d'historique, 14/10/2026
+- 52 trades, 33 % gagnants, -0,10 R / trade, -5,1 R, PF 0,77. NEGATIF en H1 sur longue periode.
+- Alerte : l'avantage de BT AMD (M15, juil.-oct. 2026, PF ~3) n'est peut-etre qu'un ajustement a cette periode.
+- A faire : AMD MILIEU en M15 (meme tableau) + BT AMD M15 du 01/01 au 30/06/2026 (hors echantillon). Si < PF 1,3 -> abandon.
+
+## BT ICHIMOKU (classique, sortie Kijun, risque 1 %, frais), XAUUSD H4, 01/01/2020 -> 13/10/2026
+- 348 trades, 34,2 % gagnants, PF 1,25, +46,5 % (~7 %/an), DD max 27,1 %.
+- Courbe : plate / negative 2020 -> fin 2023, puis forte hausse 2024 -> 2026 (tendance haussiere de l'or).
+- Lecture : avantage reel mais modeste et dependant des grandes tendances ; rendement / DD faible (1,7 en ~7 ans).
+- A tester : Jour ; H4 achats seulement ; sortie croisement Tenkan/Kijun.
