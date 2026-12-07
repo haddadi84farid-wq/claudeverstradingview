@@ -97,7 +97,7 @@ echo.
 echo ================================================================
 echo  PRET. TradingView : PEPPERSTONE:XAUUSD en 15 min.
 echo.
-echo   [P] Claude dans une fenetre PowerShell, deja relie a TradingView,
+echo   [P] Claude dans une fenetre a part, deja relie a TradingView,
 echo       l'analyse demarre toute seule.  ^(par defaut dans 20 s^)
 echo   [A] App Claude : Nouveau, environnement DESKTOP-H2QVCVL,
 echo       mode Manuel, Ctrl+V, Entree.
@@ -106,7 +106,8 @@ echo  Ne fermez pas les fenetres "TRADINGVIEW CDP" et "LIEN CLAUDE".
 echo ================================================================
 choice /c PA /n /t 20 /d P /m "Votre choix (P ou A) : "
 if errorlevel 2 exit
-start "CLAUDE ANALYSE" /d "%CD%" powershell -NoExit -Command "claude 'Lis le fichier 1_TRADING/1_PROMPT_ANALYSE.txt et execute-le exactement.'"
+REM cmd et non PowerShell : PowerShell bloque claude.ps1 (strategie d'execution des scripts).
+start "CLAUDE ANALYSE" /d "%CD%" cmd /k claude "Lis le fichier 1_TRADING/1_PROMPT_ANALYSE.txt et execute-le exactement."
 exit
 
 :cdp
